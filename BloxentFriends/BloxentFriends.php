@@ -29,7 +29,7 @@ use Paymenter\Extensions\Others\BloxentFriends\Models\Person;
 #[ExtensionMeta(
     name: 'Friends',
     description: 'Customers invite friends and both get something. Partners with terms of their own can ask for money instead of credit.',
-    version: '1.0.0',
+    version: '1.0.1',
     author: 'Bloxent by Zrzur',
     url: 'https://github.com/bloxent/paymenter-friends',
     icon: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiBmaWxsPSJub25lIj48bWFzayBpZD0iaCI+PHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNODggMTE0Qzc0IDEwNCA2MiA5NCA2MiA4MEExMy41MDAgMTMuNTAwIDAgMCAxIDg4IDc0QTEzLjUwMCAxMy41MDAgMCAwIDEgMTE0IDgwQzExNCA5NCAxMDIgMTA0IDg4IDExNFoiIGZpbGw9IiMwMDAiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvbWFzaz48ZyBtYXNrPSJ1cmwoI2gpIj48Y2lyY2xlIGN4PSI1MCIgY3k9IjM4IiByPSIyNSIgZmlsbD0iIzhFODdFMCIvPjxwYXRoIGQ9Ik04IDExMmE3IDcgMCAwIDEtMS00YTQzIDM4IDAgMCAxIDg2IDBhNyA3IDAgMCAxLTcgN0gxNWE3IDcgMCAwIDEtNy0zWiIgZmlsbD0iIzhFODdFMCIvPjwvZz48cGF0aCBkPSJNODggMTE0Qzc0IDEwNCA2MiA5NCA2MiA4MEExMy41MDAgMTMuNTAwIDAgMCAxIDg4IDc0QTEzLjUwMCAxMy41MDAgMCAwIDEgMTE0IDgwQzExNCA5NCAxMDIgMTA0IDg4IDExNFoiIGZpbGw9IiNGMkFCNjIiLz48L3N2Zz4=',
