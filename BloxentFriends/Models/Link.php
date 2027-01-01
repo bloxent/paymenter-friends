@@ -14,6 +14,8 @@ class Link extends Model
 
     protected $guarded = [];
 
+    protected $attributes = ['is_on' => true, 'is_partner' => false, 'visits' => 0];
+
     protected $casts = ['is_partner' => 'boolean', 'is_on' => 'boolean', 'percent' => 'float', 'bills' => 'integer'];
 
     public function user(): BelongsTo

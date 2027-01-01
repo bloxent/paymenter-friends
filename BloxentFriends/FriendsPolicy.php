@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 use Paymenter\Extensions\Others\BloxentFriends\Models\Link;
 use Paymenter\Extensions\Others\BloxentFriends\Models\Payout;
+use Paymenter\Extensions\Others\BloxentFriends\Models\Step;
 
 class FriendsPolicy
 {
@@ -33,7 +34,7 @@ class FriendsPolicy
     /** A link is turned off. With it would go what it earned. */
     public function delete(User $user, Model $one): bool
     {
-        return $one instanceof Link && ! $one->people()->exists() && $this->create($user);
+        return ($one instanceof Step || ($one instanceof Link && ! $one->people()->exists())) && $this->create($user);
     }
 
     public function deleteAny(User $user): bool

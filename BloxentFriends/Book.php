@@ -22,7 +22,7 @@ use Paymenter\Extensions\Others\BloxentFriends\Models\Person;
 class Book
 {
     /** Two presses, or a refund and the clock, come one after the other. */
-    private static function hold(?int $user, Closure $do): mixed
+    public static function hold(?int $user, Closure $do): mixed
     {
         return DB::transaction(function () use ($user, $do) {
             User::whereKey($user)->lockForUpdate()->first();
@@ -83,7 +83,7 @@ class Book
     /** To a partner as money they can choose about, to everybody else as credit. */
     public static function release(Earning $one, string $from): bool
     {
-        return self::hold($one->user_id, function () use ($one, $from): bool {
+        $done = self::hold($one->user_id, function () use ($one, $from): bool {
             $one = Earning::with('person.link')->find($one->id);
             if (! $one || $one->state !== $from || ! $one->user_id) {
                 return false;
@@ -96,6 +96,11 @@ class Book
 
             return true;
         });
+        if ($done && ($link = Person::with('link')->find($one->person_id)?->link)) {
+            Steps::look($link);
+        }
+
+        return $done;
     }
 
     /** The team looked: these are two people. Holds for all bills of this friend. */
@@ -106,7 +111,7 @@ class Book
     }
 
     /** Never below zero: what was spent is gone. */
-    private static function credit(int $user, string $currency, float $amount): void
+    public static function credit(int $user, string $currency, float $amount): void
     {
         $user = User::findOrFail($user);
         $credit = $user->credits()->where('currency_code', $currency)->lockForUpdate()->first();
@@ -142,6 +147,9 @@ class Book
                 }
                 $one->update(['amount' => $now] + ($now <= 0 ? ['state' => 'back'] : []));
             });
+        }
+        if ($link = Earning::where('invoice_id', $payment->invoice_id)->with('person.link')->first()?->person?->link) {
+            Steps::look($link);
         }
     }
 

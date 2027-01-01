@@ -8,7 +8,9 @@ Customers invite friends, and both get something. By Bloxent, part of Zrzur.
 
 - **A link for everybody**, under *Invite friends* in their account. The invitation has a page of its own that says who invites and what the friend gets.
 - **Both sides get credit**: a part of what the friend paid, and a part of the first bill for the friend. You set how much and for how many bills.
+- **Steps that rise.** From as many friends as you say there is a higher part of each bill, a gift once, or both. A bar in the account shows the way to the next one.
 - **Only real money counts**, never credit, and only after the days in which you take money back. With a refund goes what it brought.
+- **A link with a name.** When you allow it, customers choose the end of their link themselves.
 - **Partners** (people with a channel, clans, sites) get terms and a link of their own, and can ask for money instead of credit. You send it yourself and mark it as paid.
 - **One person twice?** When both sides used the same internet connection, nothing is given before one of your team looked at it. A family is let through with one press, for good.
 - **No cookie without a yes.** It is set when somebody presses the button of the invitation, and goes when the account is made.
@@ -22,6 +24,12 @@ Customers invite friends, and both get something. By Bloxent, part of Zrzur.
 A name of one's own, what it brought, and when the money comes.
 
 ![The page to invite friends](art/page.webp)
+
+### Steps that rise
+
+A higher part or a gift, from as many friends as you say.
+
+![The list of steps](art/steps.webp)
 
 ### Links and partners
 
@@ -55,6 +63,7 @@ Turn off *Affiliates* of Paymenter itself, or two rewards are given for one bill
 
 ## Good to know
 
+- A friend counts for the steps when the days of a refund are over. When friends take their money back, a gift they led to goes too. Links with a percent of their own have no steps.
 - An invitation is for new accounts. The first one that made the account counts.
 - The part is taken of the money that came in, with tax.
 - When a bill is refunded after the credit was spent, the credit goes down to zero, never below. Money you paid out already is not asked back.

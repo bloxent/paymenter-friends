@@ -4,6 +4,8 @@ namespace Paymenter\Extensions\Others\BloxentFriends;
 
 use App\Models\User;
 use App\Models\UserSession;
+use Illuminate\Database\UniqueConstraintViolationException;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Paymenter\Extensions\Others\BloxentFriends\Models\Link;
 use Paymenter\Extensions\Others\BloxentFriends\Models\Person;
@@ -13,8 +15,8 @@ class Friends
 {
     public const string COOKIE = 'bxfriends';
 
-    /** @var array{percent:float, bills:int, friend:float, wait:int, keep:int, least:float} */
-    public static array $set = ['percent' => 10.0, 'bills' => 1, 'friend' => 10.0, 'wait' => 14, 'keep' => 30, 'least' => 0.0];
+    /** @var array{percent:float, bills:int, friend:float, wait:int, keep:int, least:float, own:bool} */
+    public static array $set = ['percent' => 10.0, 'bills' => 1, 'friend' => 10.0, 'wait' => 14, 'keep' => 30, 'least' => 0.0, 'own' => false];
 
     /** The link of this person. Made the first time they look. */
     public static function link(User $user): Link
@@ -41,13 +43,41 @@ class Friends
 
     public static function percent(Link $link): float
     {
-        return $link->percent ?? self::$set['percent'];
+        return Steps::percent($link);
     }
 
     /** 0: every bill. */
     public static function bills(Link $link): int
     {
         return $link->bills ?? self::$set['bills'];
+    }
+
+    /** An ending of one's own instead of eight letters. The old link ends with it. */
+    public static function rename(User $user, string $code): void
+    {
+        $link = self::link($user);
+        $code = Str::lower(trim($code));
+        if ($code === $link->code) {
+            return;
+        }
+        if (! self::$set['own'] || ! $link->is_on) {
+            throw new Refused('code_off');
+        }
+        if (! preg_match('/^[a-z0-9](?:[a-z0-9-]{1,28})[a-z0-9]$/', $code)) {
+            throw new Refused('code_bad');
+        }
+        if (RateLimiter::tooManyAttempts($key = "bxfriends.code.$user->id", 5)) {
+            throw new Refused('code_often');
+        }
+        RateLimiter::hit($key, 86400);
+        try {
+            if (Link::where('code', $code)->exists()) {
+                throw new Refused('code_taken');
+            }
+            $link->update(['code' => $code]);
+        } catch (UniqueConstraintViolationException) {
+            throw new Refused('code_taken');
+        }
     }
 
     /** A new account, made by somebody who said yes to an invitation. */
